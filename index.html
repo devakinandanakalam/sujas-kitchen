@@ -154,7 +154,7 @@ h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;margin:0;line-h
 .nm .te{color:var(--red);font-size:15px;white-space:nowrap}
 .alt{margin:-4px 0 0;color:#8A6A3B;font-style:italic;font-size:15px}
 .ds{margin:0;color:var(--body);font-size:15px}
-.ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+.ft{display:flex;justify-content:flex-end;align-items:center;margin-top:auto;padding-top:14px}
 .price{font-size:14px;font-weight:600;color:#8A6A3B;white-space:nowrap}
 .add{min-height:40px;padding:0 18px;font-size:14px;background:var(--brown);color:#fff}
 .add.on{background:var(--green)}
@@ -511,7 +511,7 @@ footer .sub{margin:0;color:#F6DAD4;font-size:14px}
   <div class="list" id="list"></div>
   <div class="df">
     <a class="btn" id="send" href="#">Request a quote on WhatsApp</a>
-    <small>Opens WhatsApp with your list ready to send.</small>
+    <small>Quote on WhatsApp. Prices vary with order quantity and customisation.</small>
   </div>
 </aside>
 
@@ -593,7 +593,7 @@ const drawGrid=()=>{
   return `<article class="card"><div class="ph"><img class="zoom" src="images/${i.id}.jpg?v=8" alt="${esc(i.n)}" data-cap="${esc(i.n)}" data-te="${i.t}" data-d="${esc(i.d)}" loading="lazy"><span class="pill">${i.c}</span></div><div class="cb">
    <div class="nm"><h3>${esc(i.n)}</h3><span class="te">${i.t}</span></div>
    ${i.a?`<p class="alt">${esc(i.a)}</p>`:''}<p class="ds">${esc(i.d)}</p>
-   <div class="ft"><span class="price">Quote on WhatsApp</span><button class="btn add${on?' on':''}" type="button" data-add="${i.id}">${on?'✓ Added ('+on+')':'+ Add'}</button></div></div></article>`;
+   <div class="ft"><button class="btn add${on?' on':''}" type="button" data-add="${i.id}">${on?'✓ Added ('+on+')':'+ Add'}</button></div></div></article>`;
  }).join('');
 };
 grid.addEventListener('click',e=>{
@@ -607,7 +607,7 @@ const label=k=>{const [id,o]=k.split('|');const i=byId(id);return i?i.n+(o?' –
 const drawCart=()=>{
  const keys=Object.keys(cart).filter(k=>cart[k]>0);
  count.textContent=keys.reduce((s,k)=>s+cart[k],0);
- list.innerHTML=keys.length?keys.map(k=>{const i=byId(k.split('|')[0]);return `<div class="li"><img src="images/${i?i.id:''}.jpg?v=8" alt=""><div><b>${esc(label(k))}</b><small>Quantity in packs</small></div><div class="qty"><button type="button" data-q="${esc(k)}" data-d="-1" aria-label="Remove one">−</button><span>${cart[k]}</span><button type="button" data-q="${esc(k)}" data-d="1" aria-label="Add one">+</button></div></div>`}).join(''):'<p class="empty">Your list is empty. Add items from the catalogue to request a quote.</p>';
+ list.innerHTML=keys.length?keys.map(k=>{const i=byId(k.split('|')[0]);return `<div class="li"><img src="images/${i?i.id:''}.jpg?v=8" alt=""><div><b>${esc(label(k))}</b><small>Quote on WhatsApp</small></div><div class="qty"><button type="button" data-q="${esc(k)}" data-d="-1" aria-label="Remove one">−</button><span>${cart[k]}</span><button type="button" data-q="${esc(k)}" data-d="1" aria-label="Add one">+</button></div></div>`}).join(''):'<p class="empty">Your list is empty. Add items from the catalogue to request a quote.</p>';
  const msg="Hi Suja's Kitchen! I'd like a quote for:\n"+keys.map(k=>`• ${label(k)} × ${cart[k]}`).join('\n');
  send.href='https://wa.me/916364918218?text='+encodeURIComponent(msg);
  send.setAttribute('aria-disabled',keys.length?'false':'true');
