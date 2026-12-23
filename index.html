@@ -63,7 +63,7 @@ h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;margin:0;line-h
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Suja's Kitchen home"><img src="images/badge.png" alt="" width="48" height="48"><span class="logo"><span class="script">Suja's</span><small>KITCHEN</small></span></a>
-    <nav class="nav" aria-label="Main"><a href="#catalogue">Catalogue</a><a href="#journey">Our Story</a><a href="#story">Our Kitchen</a><a href="#order">How to Order</a></nav>
+    <nav class="nav" aria-label="Main"><a href="#boxes">Sankranti Boxes</a><a href="#catalogue">Catalogue</a><a href="#journey">Our Story</a><a href="#story">Our Kitchen</a><a href="#order">How to Order</a></nav>
     <button class="btn cartbtn" id="openCart" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>My Order <b id="count">0</b></button>
   </div>
 </header>
@@ -141,6 +141,49 @@ h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;margin:0;line-h
 @keyframes roll{to{transform:translateX(-50%)}}
 </style>
 <div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<style>
+.boxes{background:var(--paper);padding:clamp(60px,8vw,104px) 0}
+.boxes .bh{text-align:center;max-width:720px;margin:0 auto 44px}
+.boxes .eyebrow{color:var(--red)}
+.boxes h2{font-size:clamp(36px,4.6vw,54px);margin:14px 0 12px}
+.boxes h2 .script{color:var(--red);font-size:.95em}
+.boxes .bh p{margin:0;color:var(--body);font-size:17px}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:stretch}
+.box{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 14px 34px rgba(43,24,16,.08);transition:transform .25s,box-shadow .25s}
+.box:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 22px 44px rgba(43,24,16,.14)}
+.box.star{outline:3px solid var(--red)}
+.mos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;aspect-ratio:4/3;background:var(--line);position:relative}
+.mos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.mos .m0{grid-row:1/3}
+.mos div{overflow:hidden}
+.box:hover .mos img{transform:scale(1.06)}
+.mos .flag{position:absolute;left:14px;top:14px;background:var(--red);color:#fff;font:700 11px Figtree,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.box.star .mos .flag{background:var(--yel);color:var(--brown)}
+.bb{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.bt{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.bt h3{font:400 28px/1.1 'Young Serif',serif;margin:0}
+.bt .te{color:var(--red);font-size:16px;white-space:nowrap}
+.bnote{color:var(--body);font-size:15px;margin:6px 0 14px}
+.bitems{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:7px;font-size:15px}
+.bitems li{display:flex;gap:10px;align-items:baseline}
+.bitems li::before{content:"✦";color:var(--red);font-size:11px}
+.bfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:18px}
+.bprice{font:400 30px 'Young Serif',serif;color:var(--brown)}
+.bprice.q{font-size:22px}
+.box .btn{background:var(--green);color:#fff;min-height:46px;padding:0 20px;font-size:15px}
+.box .btn svg{flex:none}
+.bmeta{text-align:center;color:var(--body);font-size:14px;margin:30px 0 0}
+@media(max-width:980px){.bgrid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+</style>
+<section class="boxes" id="boxes">
+  <div class="wrap">
+    <div class="bh"><p class="eyebrow">Sankranti 2027</p><h2>Sankranti <span class="script">boxes</span></h2><p>Festive boxes packed in Suja's kitchen. Order by 7 January for delivery across Bengaluru on 11–13 January.</p></div>
+    <div class="bgrid"><article class="box" id="box-bhogi"><div class="mos"><div class="m0"><img class="zoom" src="images/ariselu.jpg?v=8" alt="Bhogi Box: Ariselu" data-cap="Bhogi Box" data-te="భోగి" loading="lazy"></div><div class="m1"><img class="zoom" src="images/sunnundalu.jpg?v=8" alt="Bhogi Box: Sunnundalu" data-cap="Bhogi Box" data-te="భోగి" loading="lazy"></div><div class="m2"><img class="zoom" src="images/gavvalu.jpg?v=8" alt="Bhogi Box: Gavvalu" data-cap="Bhogi Box" data-te="భోగి" loading="lazy"></div><span class="flag">A sweet start</span></div><div class="bb"><div class="bt"><h3>Bhogi Box</h3><span class="te">భోగి</span></div><p class="bnote">For two, or a gift for a friend</p><ul class="bitems"><li>Ariselu × 6</li><li>Sunnundalu × 6</li><li>Gavvalu, 200 g</li><li>Karapodi, 100 g</li></ul><div class="bfoot"><span class="bprice">₹500</span><a class="btn" href="https://wa.me/916364918218?text=Hi%20Suja%27s%20Kitchen%21%20I%27d%20like%20to%20order%20the%20Bhogi%20Box%20%28%E2%82%B9500%29%20for%20Sankranti.%0AQuantity%3A%20%0ADelivery%20area%3A%20" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Order on WhatsApp</a></div></div></article><article class="box star" id="box-sankranti"><div class="mos"><div class="m0"><img class="zoom" src="images/pootharekulu.jpg?v=8" alt="Sankranti Box: Pootharekulu" data-cap="Sankranti Box" data-te="సంక్రాంతి" loading="lazy"></div><div class="m1"><img class="zoom" src="images/ariselu.jpg?v=8" alt="Sankranti Box: Ariselu" data-cap="Sankranti Box" data-te="సంక్రాంతి" loading="lazy"></div><div class="m2"><img class="zoom" src="images/gongura.jpg?v=8" alt="Sankranti Box: Gongura" data-cap="Sankranti Box" data-te="సంక్రాంతి" loading="lazy"></div><span class="flag">The full festive spread</span></div><div class="bb"><div class="bt"><h3>Sankranti Box</h3><span class="te">సంక్రాంతి</span></div><p class="bnote">For a family celebrating at home</p><ul class="bitems"><li>Ariselu × 10</li><li>Pootharekulu × 10 (sugar or jaggery)</li><li>Sunnundalu × 10</li><li>Jantikalu, 250 g</li><li>Chegodilu, 250 g</li><li>Gongura pickle, 250 g</li></ul><div class="bfoot"><span class="bprice">₹1,000</span><a class="btn" href="https://wa.me/916364918218?text=Hi%20Suja%27s%20Kitchen%21%20I%27d%20like%20to%20order%20the%20Sankranti%20Box%20%28%E2%82%B91%2C000%29.%0APootharekulu%3A%20sugar%20%2F%20jaggery%0AQuantity%3A%20%0ADelivery%20area%3A%20" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Order on WhatsApp</a></div></div></article><article class="box" id="box-office"><div class="mos"><div class="m0"><img class="zoom" src="images/sunnundalu.jpg?v=8" alt="Office Gift Box: Sunnundalu" data-cap="Office Gift Box" data-te="కానుక" loading="lazy"></div><div class="m1"><img class="zoom" src="images/ariselu.jpg?v=8" alt="Office Gift Box: Ariselu" data-cap="Office Gift Box" data-te="కానుక" loading="lazy"></div><div class="m2"><img class="zoom" src="images/karapodi.jpg?v=8" alt="Office Gift Box: Karapodi" data-cap="Office Gift Box" data-te="కానుక" loading="lazy"></div><span class="flag">For teams of 20+</span></div><div class="bb"><div class="bt"><h3>Office Gift Box</h3><span class="te">కానుక</span></div><p class="bnote">Sankranti gifting for offices and clients</p><ul class="bitems"><li>Ariselu × 4</li><li>Sunnundalu × 4</li><li>Gavvalu, 100 g</li><li>A small Karapodi</li><li>A card with your company name</li></ul><div class="bfoot"><span class="bprice q">Custom quote</span><a class="btn" href="https://wa.me/916364918218?text=Hi%20Suja%27s%20Kitchen%21%20I%27d%20like%20a%20quote%20for%20Office%20Gift%20Boxes%20for%20Sankranti.%0ACompany%3A%20%0ANumber%20of%20boxes%3A%20%0ADelivery%20date%3A%20" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Get a quote on WhatsApp</a></div></div></article></div>
+    <p class="bmeta">Want a different mix or a bigger box? <a href="https://wa.me/916364918218?text=Hi%20Suja%27s%20Kitchen%21%20I%27d%20like%20a%20custom%20Sankranti%20box." target="_blank" rel="noopener" style="color:var(--red);font-weight:600">Tell us on WhatsApp</a>.</p>
+  </div>
+</section>
+
 
 <style>
 .cat{padding:clamp(60px,8vw,110px) 0}
